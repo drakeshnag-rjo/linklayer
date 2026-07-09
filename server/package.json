@@ -1,0 +1,19 @@
+{
+  "name": "ghostline-server",
+  "version": "0.1.0",
+  "description": "Reference backend for Ghostline: model proxy, LinkedIn OAuth, and scheduler worker.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "dev": "node --watch index.js",
+    "start": "node index.js",
+    "worker": "node scheduler/worker.js"
+  },
+  "dependencies": {
+    "cookie-parser": "^1.4.6",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2"
+  }
+}

@@ -1,0 +1,20 @@
+# TLS front for https://linklayer.yyuyy.com:3000
+#
+# Traffic path:
+#   Internet :3000  →  router forwards to this machine :3443 (Caddy, HTTPS)
+#                   →  Caddy proxies to Next.js on localhost:3000 (HTTP)
+#
+# Caddy obtains a free Let's Encrypt certificate automatically, but the ACME
+# challenge requires port 80 to be reachable from the internet — also forward
+# external 80 → this machine 80 (can be removed after; keep it for renewals
+# or Caddy will fail to renew every ~60 days).
+#
+# Run:  caddy run --config deploy/Caddyfile
+
+{
+	https_port 3443
+}
+
+linklayer.yyuyy.com:3443 {
+	reverse_proxy localhost:3000
+}

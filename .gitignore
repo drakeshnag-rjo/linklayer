@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+
+# Runtime data (contains LinkedIn access tokens)
+server/data.json
+
+# Next.js build output
+web/.next/
+web/out/
+
+# Logs & OS junk
+*.log
+.DS_Store
+Thumbs.db
+
+# Local tooling
+.claude/
